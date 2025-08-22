@@ -1,24 +1,30 @@
-import logo from './logo.svg';
+import React from 'react';
+import { NhostProvider } from '@nhost/react';
+import { ApolloProvider } from '@apollo/client';
+import { nhost, apolloClient } from './config';
+import { Auth } from './components/Auth';   
+// import { Chatbot } from './components/Chatbot'; 
 import './App.css';
+// import { ChatList } from './components/ChatList';
+// import { ChatWindow } from './components/ChatWindow';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <NhostProvider nhost={nhost}>
+      <ApolloProvider client={apolloClient}>
+        <div className="App">
+          <header className="App-header">
+            {/* <h1>Chatbot Application</h1> */}
+          </header>
+          <main>
+            <Auth />
+            {/* <Chatbot />
+            <ChatList></ChatList>
+            <ChatWindow></ChatWindow> */}
+          </main>
+        </div>
+      </ApolloProvider>
+    </NhostProvider>
   );
 }
 
